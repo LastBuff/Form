@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เติม Stock Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-500 p-6">
+  <div class="max-w-4xl mx-auto bg-white p-8 rounded shadow">
+    <h1 class="text-4xl font-bold mb-6 text-center text-green-700">เตรียมสินค้าเพื่อขาย</h1>
+
+    <form action="#" method="POST" enctype="multipart/form-data" class="space-y-10">
+
+      <!-- เสื้อ -->
+      <div id="shirtSection">
+        <h2 class="text-2xl font-semibold mb-4">เสื้อ</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="shirt_color" class="block mb-1 text-sm font-medium text-gray-700">สี</label>
+            <select id="shirt_color" name="shirt_color" class="border border-black p-2 rounded w-full">
+              <option value="">เลือกสี</option>
+              <option value="ขาว">ขาว</option>
+              <option value="ดำ">ดำ</option>
+              <option value="น้ำเงิน">น้ำเงิน</option>
+              <option value="เทา">เทา</option>
+            </select>
+          </div>
+          <div>
+            <label for="shirt_size" class="block mb-1 text-sm font-medium text-gray-700">ขนาด</label>
+            <select id="shirt_size" name="shirt_size" class="border border-black p-2 rounded w-full">
+              <option value="">ขนาด</option>
+              <option>XS</option>
+              <option>S</option>
+              <option>M</option>
+              <option>L</option>
+              <option>XL</option>
+              <option>XXL</option>
+              <option>3XL</option>
+            </select>
+          </div>
+          <div>
+            <label for="shirt_price" class="block mb-1 text-sm font-medium text-gray-700">ราคา(บาท)</label>
+            <input id="shirt_price" type="number" name="shirt_price" placeholder="ราคา (บาท)" min="0"
+              class="w-full border border-black p-2 rounded" />
+          </div>
+          <div>
+            <label for="shirt_qty" class="block mb-1 text-sm font-medium text-gray-700">จำนวน(ชิ้น)</label>
+            <input id="shirt_qty" type="number" name="shirt_qty" placeholder="จำนวน (ชิ้น)" min="0"
+              class="w-full border border-black p-2 rounded" />
+          </div>
+          <div>
+            <label for="shirt_image" class="block mb-1 text-sm font-medium text-gray-700">รูปสินค้า</label>
+            <input id="shirt_image" type="file" name="shirt_image" accept="image/*"
+              class="w-full border border-black p-2 rounded" />
+          </div>
+        </div>
+      </div>
+
+      <!-- กระเป๋า -->
+      <div id="bagSection">
+        <h2 class="text-2xl font-semibold mb-2">กระเป๋า</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="bag_price" class="block mb-1 text-sm font-medium text-gray-700">ราคา(บาท)</label>
+            <input id="bag_price" type="number" name="bag_price" placeholder="ราคา (บาท)" min="0"
+              class="w-full border border-black p-2 rounded" />
+          </div>
+          <div>
+            <label for="bag_qty" class="block mb-1 text-sm font-medium text-gray-700">จำนวน(ชิ้น)</label>
+            <input id="bag_qty" type="number" name="bag_qty" placeholder="จำนวน (ชิ้น)" min="0"
+              class="w-full border border-black p-2 rounded" />
+          </div>
+          <div>
+            <label for="bag_image" class="block mb-1 text-sm font-medium text-gray-700">รูปสินค้า</label>
+            <input id="bag_image" type="file" name="bag_image" accept="image/*"
+              class="w-full border border-black p-2 rounded" />
+          </div>
+        </div>
+      </div>
+
+      <!-- แก้ว -->
+      <div id="mugSection">
+        <h2 class="text-2xl font-semibold mb-2">แก้ว</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="mug_price" class="block mb-1 text-sm font-medium text-gray-700">ราคา(บาท)</label>
+            <input id="mug_price" type="number" name="mug_price" placeholder="ราคา (บาท)" min="0"
+              class="border border-black p-2 rounded w-full" />
+          </div>
+          <div>
+            <label for="mug_qty" class="block mb-1 text-sm font-medium text-gray-700">จำนวน(ชิ้น)</label>
+            <input id="mug_qty" type="number" name="mug_qty" placeholder="จำนวน (ชิ้น)" min="0"
+              class="border border-black p-2 rounded w-full" />
+          </div>
+          <div>
+            <label for="mug_image" class="block mb-1 text-sm font-medium text-gray-700">รูปสินค้า</label>
+            <input id="mug_image" type="file" name="mug_image" accept="image/*"
+              class="border border-black p-2 rounded w-full" />
+          </div>
+        </div>
+      </div>
+
+      <!-- หมวก -->
+      <div id="hatSection">
+        <h2 class="text-2xl font-semibold mb-2">หมวก</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="hat_price" class="block mb-1 text-sm font-medium text-gray-700">ราคา(บาท)</label>
+            <input id="hat_price" type="number" name="hat_price" placeholder="ราคา (บาท)" min="0"
+              class="border border-black p-2 rounded w-full" />
+          </div>
+          <div>
+            <label for="hat_qty" class="block mb-1 text-sm font-medium text-gray-700">จำนวน(ชิ้น)</label>
+            <input id="hat_qty" type="number" name="hat_qty" placeholder="จำนวน (ชิ้น)" min="0"
+              class="border border-black p-2 rounded w-full" />
+          </div>
+          <div>
+            <label for="hat_image" class="block mb-1 text-sm font-medium text-gray-700">รูปสินค้า</label>
+            <input id="hat_image" type="file" name="hat_image" accept="image/*"
+              class="border border-black p-2 rounded w-full" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ร่ม -->
+      <div id="umbrellaSection">
+        <h2 class="text-2xl font-semibold mb-2">ร่ม</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="umbrella_price" class="block mb-1 text-sm font-medium text-gray-700">ราคา(บาท)</label>
+            <input id="umbrella_price" type="number" name="umbrella_price" placeholder="ราคา (บาท)" min="0"
+              class="border border-black p-2 rounded w-full" />
+          </div>
+          <div>
+            <label for="umbrella_qty" class="block mb-1 text-sm font-medium text-gray-700">จำนวน(ชิ้น)</label>
+            <input id="umbrella_qty" type="number" name="umbrella_qty" placeholder="จำนวน (ชิ้น)" min="0"
+              class="border border-black p-2 rounded w-full" />
+          </div>
+          <div>
+            <label for="umbrella_image" class="block mb-1 text-sm font-medium text-gray-700">รูปสินค้า</label>
+            <input id="umbrella_image" type="file" name="umbrella_image" accept="image/*"
+              class="border border-black p-2 rounded w-full" />
+          </div>
+        </div>
+      </div>
+
+      <!-- เข็มกลัด -->
+      <div id="pinSection">
+        <h2 class="text-2xl font-semibold mb-2">เข็มกลัด</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="pin_price" class="block mb-1 text-sm font-medium text-gray-700">ราคา(บาท)</label>
+            <input id="pin_price" type="number" name="pin_price" placeholder="ราคา (บาท)" min="0"
+              class="border border-black p-2 rounded w-full" />
+          </div>
+          <div>
+            <label for="pin_qty" class="block mb-1 text-sm font-medium text-gray-700">จำนวน(ชิ้น)</label>
+            <input id="pin_qty" type="number" name="pin_qty" placeholder="จำนวน (ชิ้น)" min="0"
+              class="border border-black p-2 rounded w-full" />
+          </div>
+          <div>
+            <label for="pin_image" class="block mb-1 text-sm font-medium text-gray-700">รูปสินค้า</label>
+            <input id="pin_image" type="file" name="pin_image" accept="image/*"
+              class="border border-black p-2 rounded w-full" />
+          </div>
+        </div>
+      </div>
+
+      <!-- สมุด -->
+      <div id="notebookSection">
+        <h2 class="text-2xl font-semibold mb-2">สมุด</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="notebook_price" class="block mb-1 text-sm font-medium text-gray-700">ราคา(บาท)</label>
+            <input id="notebook_price" type="number" name="notebook_price" placeholder="ราคา (บาท)" min="0"
+              class="border border-black p-2 rounded w-full" />
+          </div>
+          <div>
+            <label for="notebook_qty" class="block mb-1 text-sm font-medium text-gray-700">จำนวน(ชิ้น)</label>
+            <input id="notebook_qty" type="number" name="notebook_qty" placeholder="จำนวน (ชิ้น)" min="0"
+              class="border border-black p-2 rounded w-full" />
+          </div>
+          <div>
+            <label for="notebook_image" class="block mb-1 text-sm font-medium text-gray-700">รูปสินค้า</label>
+            <input id="notebook_image" type="file" name="notebook_image" accept="image/*"
+              class="border border-black p-2 rounded w-full" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ปากกา -->
+      <div id="penSection">
+        <h2 class="text-2xl font-semibold mb-2">ปากกา</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="pen_price" class="block mb-1 text-sm font-medium text-gray-700">ราคา(บาท)</label>
+            <input id="pen_price" type="number" name="pen_price" placeholder="ราคา (บาท)" min="0"
+              class="border border-black p-2 rounded w-full" />
+          </div>
+          <div>
+            <label for="pen_qty" class="block mb-1 text-sm font-medium text-gray-700">จำนวน(ชิ้น)</label>
+            <input id="pen_qty" type="number" name="pen_qty" placeholder="จำนวน (ชิ้น)" min="0"
+              class="border border-black p-2 rounded w-full" />
+          </div>
+          <div>
+            <label for="pen_image" class="block mb-1 text-sm font-medium text-gray-700">รูปสินค้า</label>
+            <input id="pen_image" type="file" name="pen_image" accept="image/*"
+              class="border border-black p-2 rounded w-full" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ปุ่มส่ง -->
+      <div class="text-center mt-10">
+        <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
+          บันทึกสินค้า
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- JavaScript แสดง/ซ่อน Section -->
+  <script>
+    function toggleSection(sectionId) {
+      const section = document.getElementById(sectionId);
+      section.classList.toggle('hidden');
+    }
+  </script>
+</body>
+
+</html>

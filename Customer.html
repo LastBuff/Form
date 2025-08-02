@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ฟอร์มสั่งซื้อสินค้า</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-500 p-6">
+  <div class="max-w-4xl mx-auto bg-white p-8 rounded shadow">
+    <h1 class="text-3xl font-bold mb-2 text-center text-green-700">สั่งซื้อของที่ระลึก 30ปี สาขาวิชาวิทยาการคอมพิวเตอร์</h1>
+    <h1 class="text-3xl font-bold mb-6 text-center text-green-700">มหาวิทยาลัยแม่โจ้</h1>
+
+    <form method="POST" enctype="multipart/form-data" class="space-y-8">
+
+      <!-- ข้อมูลลูกค้า -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block mb-1 font-medium text-gray-700">ชื่อ - นามสกุล</label>
+          <input type="text" name="fullname" required class="w-full border border-black p-2 rounded" />
+        </div>
+        <div>
+          <label class="block mb-1 font-medium text-gray-700">เบอร์โทร</label>
+          <input type="tel" name="phone" required pattern="[0-9]{10}" class="w-full border border-black p-2 rounded" />
+        </div>
+      </div>
+      <div>
+        <label class="block mb-1 font-medium text-gray-700">ที่อยู่</label>
+        <textarea name="address" rows="3" required class="w-full border border-black p-2 rounded"></textarea>
+      </div>
+
+      <!-- เลือกสินค้า -->
+    <div>
+  <label class="block mb-2 font-medium text-gray-700">เลือกรายการสินค้า</label>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <!-- เสื้อ -->
+    <label class="flex flex-col items-center p-3 border border-black rounded-lg shadow hover:bg-gray-50 cursor-pointer">
+      <img src="img/shirt.png" alt="เสื้อ" class="w-16 h-16 object-contain mb-2" />
+      <div class="flex items-center">
+        <input type="checkbox" onchange="toggleSection('shirtSection')" class="mr-2" />
+        <span>เสื้อ</span>
+      </div>
+    </label>
+
+    <!-- กระเป๋า -->
+    <label class="flex flex-col items-center p-3 border border-black rounded-lg shadow hover:bg-gray-50 cursor-pointer">
+      <img src="img/bag.png" alt="กระเป๋า" class="w-16 h-16 object-contain mb-2" />
+      <div class="flex items-center">
+        <input type="checkbox" onchange="toggleSection('bagSection')" class="mr-2" />
+        <span>กระเป๋า</span>
+      </div>
+    </label>
+
+    <!-- แก้ว -->
+    <label class="flex flex-col items-center p-3 border border-black rounded-lg shadow hover:bg-gray-50 cursor-pointer">
+      <img src="img/mug.png" alt="แก้ว" class="w-16 h-16 object-contain mb-2" />
+      <div class="flex items-center">
+        <input type="checkbox" onchange="toggleSection('mugSection')" class="mr-2" />
+        <span>แก้ว</span>
+      </div>
+    </label>
+
+    <!-- หมวก -->
+    <label class="flex flex-col items-center p-3 border border-black rounded-lg shadow hover:bg-gray-50 cursor-pointer">
+      <img src="img/hat.png" alt="หมวก" class="w-16 h-16 object-contain mb-2" />
+      <div class="flex items-center">
+        <input type="checkbox" onchange="toggleSection('hatSection')" class="mr-2" />
+        <span>หมวก</span>
+      </div>
+    </label>
+
+    <!-- ร่ม -->
+    <label class="flex flex-col items-center p-3 border border-black rounded-lg shadow hover:bg-gray-50 cursor-pointer">
+      <img src="img/umbrella.png" alt="ร่ม" class="w-16 h-16 object-contain mb-2" />
+      <div class="flex items-center">
+        <input type="checkbox" onchange="toggleSection('umbrellaSection')" class="mr-2" />
+        <span>ร่ม</span>
+      </div>
+    </label>
+
+    <!-- เข็มกลัด -->
+    <label class="flex flex-col items-center p-3 border border-black rounded-lg shadow hover:bg-gray-50 cursor-pointer">
+      <img src="img/pin.png" alt="เข็มกลัด" class="w-16 h-16 object-contain mb-2" />
+      <div class="flex items-center">
+        <input type="checkbox" onchange="toggleSection('pinSection')" class="mr-2" />
+        <span>เข็มกลัด</span>
+      </div>
+    </label>
+
+    <!-- สมุด -->
+    <label class="flex flex-col items-center p-3 border border-black rounded-lg shadow hover:bg-gray-50 cursor-pointer">
+      <img src="img/notebook.png" alt="สมุด" class="w-16 h-16 object-contain mb-2" />
+      <div class="flex items-center">
+        <input type="checkbox" onchange="toggleSection('notebookSection')" class="mr-2" />
+        <span>สมุด</span>
+      </div>
+    </label>
+
+    <!-- ปากกา -->
+    <label class="flex flex-col items-center p-3 border border-black rounded-lg shadow hover:bg-gray-50 cursor-pointer">
+      <img src="img/pen.png" alt="ปากกา" class="w-16 h-16 object-contain mb-2" />
+      <div class="flex items-center">
+        <input type="checkbox" onchange="toggleSection('penSection')" class="mr-2" />
+        <span>ปากกา</span>
+      </div>
+    </label>
+  </div>
+
+
+      </div>
+
+      <!-- เสื้อ -->
+      <div id="shirtSection" class="hidden">
+        <h2 class="text-xl font-semibold mt-4 mb-2">เสื้อ</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label>สี</label>
+            <select name="shirt_color" class="w-full border border-black p-2 rounded">
+              <option value="">เลือกสี</option>
+              <option>ขาว</option><option>ดำ</option><option>น้ำเงิน</option><option>เทา</option>
+            </select>
+          </div>
+          <div>
+            <label>ขนาด</label>
+            <select name="shirt_size" class="w-full border border-black p-2 rounded">
+              <option value="">เลือกขนาด</option>
+              <option>XS</option><option>S</option><option>M</option><option>L</option>
+              <option>XL</option><option>XXL</option><option>3XL</option>
+            </select>
+          </div>
+          <div>
+            <label>จำนวน (ชิ้น)</label>
+            <input type="number" name="shirt_qty" class="w-full border border-black p-2 rounded" />
+          </div>
+        </div>
+      </div>
+
+      <!-- กระเป๋า -->
+      <div id="bagSection" class="hidden">
+        <h2 class="text-xl font-semibold mt-4 mb-2">กระเป๋า</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label>จำนวน (ชิ้น)</label>
+            <input type="number" name="bag_qty" class="w-full border border-black p-2 rounded" />
+          </div>
+        </div>
+      </div>
+
+      <!-- แก้ว -->
+      <div id="mugSection" class="hidden">
+        <h2 class="text-xl font-semibold mt-4 mb-2">แก้ว</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label>จำนวน (ชิ้น)</label>
+            <input type="number" name="mug_qty" class="w-full border border-black p-2 rounded" />
+          </div>
+        </div>
+      </div>
+
+      <!-- หมวก -->
+      <div id="hatSection" class="hidden">
+        <h2 class="text-xl font-semibold mt-4 mb-2">หมวก</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label>จำนวน (ชิ้น)</label>
+            <input type="number" name="hat_qty" class="w-full border border-black p-2 rounded" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ร่ม -->
+      <div id="umbrellaSection" class="hidden">
+        <h2 class="text-xl font-semibold mt-4 mb-2">ร่ม</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label>จำนวน (ชิ้น)</label>
+            <input type="number" name="umbrella_qty" class="w-full border border-black p-2 rounded" />
+          </div>
+        </div>
+      </div>
+
+      <!-- เข็มกลัด -->
+      <div id="pinSection" class="hidden">
+        <h2 class="text-xl font-semibold mt-4 mb-2">เข็มกลัด</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label>จำนวน (ชิ้น)</label>
+            <input type="number" name="pin_qty" class="w-full border border-black p-2 rounded" />
+          </div>
+        </div>
+      </div>
+
+      <!-- สมุด -->
+      <div id="notebookSection" class="hidden">
+        <h2 class="text-xl font-semibold mt-4 mb-2">สมุด</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label>จำนวน (ชิ้น)</label>
+            <input type="number" name="notebook_qty" class="w-full border border-black p-2 rounded" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ปากกา -->
+      <div id="penSection" class="hidden">
+        <h2 class="text-xl font-semibold mt-4 mb-2">ปากกา</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label>จำนวน (ชิ้น)</label>
+            <input type="number" name="pen_qty" class="w-full border border-black p-2 rounded" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ข้อมูลเพิ่มเติม -->
+      <div>
+        <label class="block mb-1 font-medium text-gray-700">วันที่ซื้อ</label>
+        <input type="date" name="purchase_date" class="w-full border border-black p-2 rounded" />
+      </div>
+
+      <div>
+        <label class="block mb-1 font-medium text-gray-700">แนบรูปสลิป</label>
+        <input type="file" name="slip_image" accept="image/*" class="w-full border border-black p-2 rounded" />
+      </div>
+
+      <div>
+        <label class="block mb-1 font-medium text-gray-700">การรับสินค้า</label>
+        <div class="flex gap-4">
+          <label><input type="radio" name="delivery_method" value="รับเอง" required class="mr-1" /> รับเอง</label>
+          <label><input type="radio" name="delivery_method" value="จัดส่ง" required class="mr-1" /> จัดส่ง</label>
+        </div>
+      </div>
+
+      <div>
+        <label class="block mb-1 font-medium text-gray-700">ช่องทางชำระเงิน</label>
+        <select name="payment_method" class="w-full border border-black p-2 rounded" required>
+          <option value="">-- เลือก --</option>
+          <option value="โอนเงิน">โอนเงิน</option>
+          <option value="เงินสด">เงินสด</option>
+          <option value="บัตรเครดิต">บัตรเครดิต</option>
+          <option value="อื่นๆ">อื่นๆ</option>
+        </select>
+      </div>
+
+      <!-- ปุ่มส่ง -->
+      <div class="text-center mt-8">
+        <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700">
+          ส่งคำสั่งซื้อ
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- JavaScript toggle -->
+  <script>
+    function toggleSection(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>
